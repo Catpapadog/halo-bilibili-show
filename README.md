@@ -4,8 +4,19 @@
 
 - **开源仓库**：[Catpapadog/halo-bilibili-show](https://github.com/Catpapadog/halo-bilibili-show)
 - **问题反馈**：[GitHub Issues](https://github.com/Catpapadog/halo-bilibili-show/issues)
+- **开发模式**：基于 AI Agent 辅助开发（Vibe Coding）构建，并已完成完整人工代码审查、安全自查与真机验证
 - **适用版本**：`Halo >= 2.22.1`（基于 Halo `2.22.5` API & `JDK 21` 构建）
 - **开源协议**：`GPL-3.0`
+
+---
+
+## 开发说明（AI Agent / Vibe Coding）
+
+本项目基于 **AI Agent 协同开发（Vibe Coding）** 模式完成架构设计与迭代演进，并严格按照 Halo 插件生态规范与《Halo 应用市场审核指南》完成了全链路人工验证：
+
+- **代码审查与生态适配**：针对 Halo 2.22+ 响应式 WebFlux 架构、PF4J 插件类加载器隔离、RBAC 角色模板权限体系及 `BasePlugin` 生命周期进行了完整适配与审查。
+- **多轮安全自查**：逐项完成防越权（IDOR 白名单）、防内存耗尽（有界 LRU 缓存 + 并发请求合并）、防 SSRF / XSS、敏感配置隔离及匿名访客最小权限控制。
+- **真机全流程实测**：已在 Halo 2.22.5 生产环境完成安装、启用、配置保存、内外网匿名访问、分页筛选、停用及卸载全生命周期验证。
 
 ---
 
@@ -121,7 +132,7 @@
 ### v1.0.6（当前版本）
 - **修复未登录访客 / 外网访问接口 `403 Forbidden` 问题**：在 `roleTemplates.yaml` 中新增 `role-template-bilibili-anonymous` 并声明 `rbac.authorization.halo.run/aggregate-to-anonymous: "true"`，授权未登录访客只读访问 `/ups`、`/folders`、`/videos` 接口，解决内网登录态正常但外网 / 手机端提示「加载失败」的问题。
 - **优化默认页面地址栏**：首次进入 `/bilibili` 浏览默认第一个收藏夹时不再拼接 `?mediaId=...` 参数，仅切换其他收藏夹或翻页时同步 URL 状态。
-- **完善上架元数据与合规说明**：补齐 `Catpapadog` 开发者信息、`GPL-3.0` 协议文件、第三方服务与数据说明以及 GitHub Actions 自动构建脚本。
+- **完善上架元数据与合规说明**：补齐 `Catpapadog` 开发者信息、`GPL-3.0` 协议文件、第三方服务与数据说明、AI Agent（Vibe Coding）开发及人工审查说明以及 GitHub Actions 自动构建脚本。
 
 ### v1.0.5
 - **诊断接口权限收口**：将状态诊断端点迁移至管理员控制台路径 `GET /apis/console.api.bilibili.halo.run/v1alpha1/status` 并纳入 RBAC 角色模板管理，防止公开端点暴露内部状态。
