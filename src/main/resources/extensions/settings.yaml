@@ -1,0 +1,75 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: bilibili-settings
+spec:
+  forms:
+    - group: basic
+      label: 账号与收藏夹配置
+      formSchema:
+        - $formkit: text
+          name: uid
+          label: B站用户 UID
+          help: "必填。打开你的 B 站个人主页，URL 中的纯数字即为 UID（例如 12345678）。请确保 B 站空间隐私设置中已开启「公开我的收藏」。"
+          validation: required|number
+        - $formkit: password
+          name: sessdata
+          label: SESSDATA（非必要请留空）
+          help: "安全提示：SESSDATA 等同于完整登录凭证且会存储在站点配置中，强烈建议仅公开收藏夹并留空此项；仅在必须展示私密收藏夹时填入。"
+        - $formkit: text
+          name: includeMediaIds
+          label: 指定展示的收藏夹 ID（可选）
+          help: "多个收藏夹 ID 用英文逗号分隔（支持 URL 中的 fid/media_id）。留空则自动展示全部允许公开的收藏夹。"
+        - $formkit: text
+          name: excludeMediaIds
+          label: 排除的收藏夹 ID（可选）
+          help: "多个收藏夹 ID 用英文逗号分隔。被排除的收藏夹在后端接口层也会被严格拦截，无法通过枚举 ID 访问。"
+    - group: recommend
+      label: 推荐 UP 主配置（顶部区域）
+      formSchema:
+        - $formkit: text
+          name: recommendTitle
+          label: 推荐 UP 主区域标题
+          value: "推荐 UP 主"
+          help: "页面顶部推荐 UP 主区块的标题。"
+        - $formkit: text
+          name: recommendUpMids
+          label: 推荐 UP 主 UID 列表
+          help: "填入想要推荐的 UP 主 UID，多个用英文逗号分隔（如 946974,546195）。自动拉取头像、昵称、粉丝数与个人简介；留空则自动隐藏顶部区域。"
+    - group: display
+      label: 页面与缓存配置
+      formSchema:
+        - $formkit: text
+          name: pageTitle
+          label: 独立页面主标题
+          value: "B站收藏与推荐"
+          help: "访问 /bilibili 时显示的页面顶部主标题。"
+        - $formkit: text
+          name: favSectionTitle
+          label: 收藏夹区域标题
+          value: "我的收藏夹"
+          help: "页面下方收藏夹区块的标题。"
+        - $formkit: number
+          name: pageSize
+          label: 每页显示视频数量
+          value: 20
+          min: 1
+          max: 40
+          help: "B站官方接口单页上限为 40，推荐设置为 16 或 20。"
+        - $formkit: checkbox
+          name: hideInvalid
+          label: 自动隐藏已失效视频
+          value: true
+          help: "开启后自动过滤 UP 主已删除或下架的失效视频；关闭则会以灰态标记展示。"
+        - $formkit: checkbox
+          name: optimizeCover
+          label: 封面与头像 WebP 缩放加速
+          value: true
+          help: "开启后自动为 B 站图床追加 WebP 缩放参数，体积减少约 85%，首屏加载更快。"
+        - $formkit: number
+          name: cacheMinutes
+          label: 数据缓存时长（分钟）
+          value: 30
+          min: 5
+          max: 1440
+          help: "后台缓存 UP 主与收藏夹数据的时间，减少接口请求频率并防止并发触发风控。"

@@ -1,0 +1,30 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-bilibili-anonymous
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+rules:
+  - apiGroups: ["api.bilibili.halo.run"]
+    resources: ["ups", "folders", "videos"]
+    verbs: ["get", "list"]
+---
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-bilibili-manage
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "Bilibili 收藏夹展示"
+    rbac.authorization.halo.run/display-name: "Bilibili 缓存与状态管理"
+    rbac.authorization.halo.run/ui-permissions: '["plugin:bilibili:manage"]'
+rules:
+  - apiGroups: ["console.api.bilibili.halo.run"]
+    resources: ["refresh"]
+    verbs: ["create"]
+  - apiGroups: ["console.api.bilibili.halo.run"]
+    resources: ["status"]
+    verbs: ["get"]

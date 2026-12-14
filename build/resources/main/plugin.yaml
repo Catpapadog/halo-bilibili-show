@@ -1,0 +1,21 @@
+---
+apiVersion: "plugin.halo.run/v1alpha1"
+kind: "Plugin"
+metadata:
+  name: "plugin-bilibili"
+spec:
+  enabled: true
+  requires: ">=2.22.1"
+  author:
+    name: "Halo Bilibili"
+    website: "https://www.bilibili.com"
+  logo: "logo.svg"
+  displayName: "Bilibili 收藏夹与UP主展示"
+  description: "在 Halo 博客中展示哔哩哔哩推荐 UP 主与收藏夹视频列表（上下布局独立页面 /bilibili、Finder API 与 REST\
+    \ API）"
+  settingName: "bilibili-settings"
+  configMapName: "bilibili-configmap"
+  license:
+  - name: "GPL-3.0"
+    url: "https://www.gnu.org/licenses/gpl-3.0.html"
+  version: "1.0.6"
